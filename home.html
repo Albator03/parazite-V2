@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Parasite – Accueil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #23233a 0, #0b0b10 40%, #050509 100%);
+      color: #f5f5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: rgba(10, 10, 24, 0.96);
+      border-radius: 16px;
+      border: 1px solid rgba(120, 120, 200, 0.6);
+      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.65);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card h1, .card h2 {
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .card h1 {
+      font-size: 20px;
+      color: #e8e8ff;
+    }
+
+    .card h2 {
+      font-size: 16px;
+      color: #d0d4ff;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #b5b7e6;
+      line-height: 1.5;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 8px;
+    }
+
+    .field label {
+      font-size: 12px;
+      margin-bottom: 4px;
+      color: #d1d5ff;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"],
+    input[type="number"] {
+      flex: 1;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid #3f3f70;
+      background: #101022;
+      color: #f5f5ff;
+      font-size: 13px;
+    }
+
+    input::placeholder {
+      color: #7d7faf;
+    }
+
+    button {
+      font-family: inherit;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      padding: 8px 12px;
+      transition: transform 0.08s, box-shadow 0.08s, background 0.12s, border-color 0.12s;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4da3ff, #2562c7);
+      color: #ecf4ff;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+      border: 1px solid #4da3ff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+      background: linear-gradient(135deg, #58abff, #2055ad);
+    }
+
+    .btn-ghost {
+      background: rgba(18, 18, 40, 0.9);
+      color: #d0d4ff;
+      border: 1px solid #4b4d8d;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(30, 30, 60, 0.95);
+      transform: translateY(-1px);
+    }
+
+    .btn-small {
+      padding: 6px 9px;
+      font-size: 12px;
+    }
+
+    .toggle-auth {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #b0b2e8;
+    }
+
+    .toggle-auth button {
+      background: none;
+      border: none;
+      color: #ffd666;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      font-size: 12px;
+    }
+
+    .error {
+      font-size: 12px;
+      color: #ff8a8a;
+      min-height: 1.2em;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(36, 40, 80, 0.9);
+      border: 1px solid rgba(110, 120, 210, 0.8);
+      font-size: 11px;
+      color: #d1d5ff;
+      width: fit-content;
+    }
+
+    .section-title {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #e3e5ff;
+    }
+
+    .divider {
+      height: 1px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #44487a, transparent);
+      margin: 10px 0;
+    }
+
+    .inline-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .room-helper {
+      font-size: 11px;
+      color: #a7aae0;
+    }
+
+    .status {
+      font-size: 12px;
+      color: #b8ffb8;
+      min-height: 1.1em;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 800px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Carte AUTH -->
+    <section class="card" id="auth-card">
+      <h1>Parasite – Connexion</h1>
+      <p class="subtitle">
+        Crée un compte pour sauvegarder tes parties et inviter tes amis facilement.
+      </p>
+
+      <div class="field">
+        <label for="auth-email">Email</label>
+        <input type="email" id="auth-email" placeholder="ton.email@example.com" />
+      </div>
+
+      <div class="field">
+        <label for="auth-password">Mot de passe</label>
+        <div class="input-row">
+          <input type="password" id="auth-password" placeholder="••••••••" />
+          <button type="button" class="btn-ghost btn-small" id="toggle-password">
+            👁
+          </button>
+        </div>
+      </div>
+
+      <div class="field" id="pseudo-field">
+        <label for="auth-pseudo">Pseudo (affiché dans le jeu)</label>
+        <input type="text" id="auth-pseudo" placeholder="Ex : ZergMaster" />
+      </div>
+
+      <div class="error" id="auth-error"></div>
+
+      <button type="button" class="btn-primary" id="auth-submit">
+        S'inscrire
+      </button>
+
+      <div class="toggle-auth">
+        <span id="toggle-text">
+          Tu as déjà un compte ?
+        </span>
+        <button type="button" id="toggle-mode-btn">
+          Se connecter
+        </button>
+      </div>
+    </section>
+
+    <!-- Carte APP (après connexion) -->
+    <section class="card hidden" id="app-card">
+      <h2>Bienvenue sur Parasite</h2>
+      <p class="subtitle" id="welcome-text">
+        Chargement du profil...
+      </p>
+
+      <div class="tag">
+        <span>Statut : <span id="auth-status-label">Connecté</span></span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field">
+        <label for="local-player-name">Ton pseudo dans la partie</label>
+        <input type="text" id="local-player-name" placeholder="Nom affiché sur le plateau (ex: Adrien)" />
+      </div>
+      <div class="status" id="name-hint"></div>
+
+      <div class="divider"></div>
+
+      <div class="section-title">Jouer en local</div>
+      <p class="room-helper">
+        Tous les joueurs sont devant le même écran. Pas de sauvegarde en ligne.
+      </p>
+      <button type="button" class="btn-ghost" id="btn-local-game">
+        🎮 Démarrer une partie locale
+      </button>
+
+      <div class="divider"></div>
+
+      <div class="section-title">Créer une partie avec des amis</div>
+      <p class="room-helper">
+        Un code sera généré. Donne-le à tes amis pour qu'ils rejoignent la partie.<br/>
+        Tu choisiras les règles sur le plateau.
+      </p>
+      <div class="field">
+        <label for="create-max-players">Nombre de joueurs (2 à 4)</label>
+        <input type="number" id="create-max-players" min="2" max="4" value="2" />
+      </div>
+      <button type="button" class="btn-primary" id="btn-create-online-game">
+        🌐 Créer une partie en ligne
+      </button>
+      <div class="status" id="create-status"></div>
+
+      <!-- Affichage du code + actions -->
+      <div id="created-game-info" class="status hidden"></div>
+      <div id="created-game-actions" class="inline-row hidden">
+        <span class="room-helper">
+          Code : <code id="created-game-code" style="font-weight:700;"></code>
+        </span>
+        <button type="button" class="btn-ghost btn-small" id="btn-copy-room">
+          Copier
+        </button>
+        <button type="button" class="btn-primary btn-small" id="btn-go-to-game">
+          Aller au plateau
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section-title">Rejoindre une partie</div>
+      <div class="field">
+        <label for="join-code-input">Code de la partie</label>
+        <input type="text" id="join-code-input" placeholder="Ex : AB12CD" />
+      </div>
+      <div class="inline-row">
+        <button type="button" class="btn-ghost" id="btn-join-game">
+          🔑 Rejoindre
+        </button>
+        <span class="room-helper">
+          Tu dois d'abord être inscrit / connecté.
+        </span>
+      </div>
+      <div class="status" id="join-status"></div>
+
+      <div class="divider"></div>
+
+      <button type="button" class="btn-ghost btn-small" id="btn-logout">
+        Se déconnecter
+      </button>
+    </section>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/11.0.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.0.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore-compat.js"></script>
+
+  <script>
+    // --- CONFIG FIREBASE ---
+    const firebaseConfig = {
+      apiKey: "AIzaSyAHj4uu6zCqVJIyzXCH3u5LWQQ88sfxLKs",
+      authDomain: "parasite-c66b1.firebaseapp.com",
+      projectId: "parasite-c66b1",
+      storageBucket: "parasite-c66b1.firebasestorage.app",
+      messagingSenderId: "944195028940",
+      appId: "1:944195028940:web:43da8df1acdf4d6d567f69",
+      measurementId: "G-QV1GLRX5MH"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const auth = firebase.auth();
+    const db   = firebase.firestore();
+
+    // --- ELEMENTS DOM ---
+    const authCard    = document.getElementById("auth-card");
+    const appCard     = document.getElementById("app-card");
+
+    const authEmail   = document.getElementById("auth-email");
+    const authPassword= document.getElementById("auth-password");
+    const authPseudo  = document.getElementById("auth-pseudo");
+    const authError   = document.getElementById("auth-error");
+    const togglePwdBtn= document.getElementById("toggle-password");
+
+    const authSubmitBtn   = document.getElementById("auth-submit");
+    const toggleText      = document.getElementById("toggle-text");
+    const toggleModeBtn   = document.getElementById("toggle-mode-btn");
+    const pseudoField     = document.getElementById("pseudo-field");
+
+    const welcomeText     = document.getElementById("welcome-text");
+    const authStatusLabel = document.getElementById("auth-status-label");
+
+    const localPlayerNameInput = document.getElementById("local-player-name");
+    const nameHint        = document.getElementById("name-hint");
+
+    const btnLocalGame    = document.getElementById("btn-local-game");
+    const btnCreateOnline = document.getElementById("btn-create-online-game");
+    const btnJoinGame     = document.getElementById("btn-join-game");
+    const btnLogout       = document.getElementById("btn-logout");
+
+    const createStatus    = document.getElementById("create-status");
+    const joinStatus      = document.getElementById("join-status");
+    const joinCodeInput   = document.getElementById("join-code-input");
+    const createMaxPlayersInput = document.getElementById("create-max-players");
+
+    const createdGameInfo    = document.getElementById("created-game-info");
+    const createdGameActions = document.getElementById("created-game-actions");
+    const createdGameCodeEl  = document.getElementById("created-game-code");
+    const btnCopyRoom        = document.getElementById("btn-copy-room");
+    const btnGoToGame        = document.getElementById("btn-go-to-game");
+
+    let lastCreatedCode   = null;
+    let authMode = "signup"; // "signup" ou "login"
+
+    // --- UI : bascule connexion / inscription ---
+    function updateAuthModeUI() {
+      if (authMode === "signup") {
+        authSubmitBtn.textContent = "S'inscrire";
+        toggleText.textContent = "Tu as déjà un compte ?";
+        toggleModeBtn.textContent = "Se connecter";
+        pseudoField.classList.remove("hidden");
+      } else {
+        authSubmitBtn.textContent = "Se connecter";
+        toggleText.textContent = "Pas encore de compte ?";
+        toggleModeBtn.textContent = "Créer un compte";
+        pseudoField.classList.add("hidden");
+      }
+    }
+
+    toggleModeBtn.addEventListener("click", () => {
+      authMode = authMode === "signup" ? "login" : "signup";
+      authError.textContent = "";
+      updateAuthModeUI();
+    });
+
+    togglePwdBtn.addEventListener("click", () => {
+      authPassword.type = (authPassword.type === "password") ? "text" : "password";
+    });
+
+    // --- AUTH ---
+    authSubmitBtn.addEventListener("click", async () => {
+      authError.textContent = "";
+      const email = authEmail.value.trim();
+      const pwd   = authPassword.value.trim();
+      const pseudo= authPseudo.value.trim();
+
+      if (!email || !pwd) {
+        authError.textContent = "Email et mot de passe sont obligatoires.";
+        return;
+      }
+
+      authSubmitBtn.disabled = true;
+
+      try {
+        if (authMode === "signup") {
+          if (!pseudo) {
+            authError.textContent = "Merci de choisir un pseudo.";
+            authSubmitBtn.disabled = false;
+            return;
+          }
+
+          const cred = await auth.createUserWithEmailAndPassword(email, pwd);
+          await cred.user.updateProfile({ displayName: pseudo });
+
+          await db.collection("users").doc(cred.user.uid).set({
+            uid: cred.user.uid,
+            email,
+            displayName: pseudo,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+
+          localStorage.setItem("parasite_player_name", pseudo);
+
+        } else {
+          await auth.signInWithEmailAndPassword(email, pwd);
+        }
+      } catch (err) {
+        console.error(err);
+        authError.textContent = err.message;
+      } finally {
+        authSubmitBtn.disabled = false;
+      }
+    });
+
+    btnLogout.addEventListener("click", () => {
+      auth.signOut();
+    });
+
+    // --- État d'auth ---
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) {
+        authCard.classList.remove("hidden");
+        appCard.classList.add("hidden");
+        authStatusLabel.textContent = "Déconnecté";
+        return;
+      }
+
+      authCard.classList.add("hidden");
+      appCard.classList.remove("hidden");
+      authStatusLabel.textContent = "Connecté";
+
+      let displayName = user.displayName;
+      if (!displayName) {
+        const snap = await db.collection("users").doc(user.uid).get();
+        if (snap.exists) {
+          const data = snap.data();
+          displayName = data.displayName || user.email;
+        } else {
+          displayName = user.email;
+        }
+      }
+
+      welcomeText.textContent = `Salut ${displayName} 👋`;
+      const stored = localStorage.getItem("parasite_player_name");
+      if (stored && stored.trim() !== "") {
+        localPlayerNameInput.value = stored.trim();
+        nameHint.textContent = `Ton pseudo en partie sera : ${stored.trim()}`;
+      } else {
+        nameHint.textContent = `Par défaut, on utilisera : ${displayName}`;
+      }
+    });
+
+    localPlayerNameInput.addEventListener("input", () => {
+      const v = localPlayerNameInput.value.trim();
+      if (v) {
+        nameHint.textContent = `Ton pseudo en partie sera : ${v}`;
+      } else {
+        nameHint.textContent = "Si tu laisses vide, on utilisera ton nom de profil.";
+      }
+    });
+
+    function getCurrentPlayerNameFallback(user) {
+      const local = localStorage.getItem("parasite_player_name");
+      if (local && local.trim() !== "") return local.trim();
+      if (localPlayerNameInput.value.trim() !== "") {
+        return localPlayerNameInput.value.trim();
+      }
+      return user.displayName || user.email || "Joueur";
+    }
+
+    // --- Créer une partie locale ---
+    btnLocalGame.addEventListener("click", () => {
+      const user = auth.currentUser;
+      if (!user) {
+        alert("Tu dois être connecté pour jouer.");
+        return;
+      }
+      const name = getCurrentPlayerNameFallback(user);
+      localStorage.setItem("parasite_player_name", name);
+      window.location.href = "game.html?local=true";
+    });
+
+    // --- Créer une partie en ligne ---
+    btnCreateOnline.addEventListener("click", async () => {
+      const user = auth.currentUser;
+      if (!user) {
+        alert("Tu dois être connecté pour créer une partie.");
+        return;
+      }
+
+      let maxPlayers = parseInt(createMaxPlayersInput.value, 10);
+      if (isNaN(maxPlayers) || maxPlayers < 2 || maxPlayers > 4) {
+        maxPlayers = 2;
+      }
+
+      btnCreateOnline.disabled = true;
+      createStatus.textContent = "Création de la partie en cours...";
+      createdGameInfo.classList.add("hidden");
+      createdGameActions.classList.add("hidden");
+
+      try {
+        const name = getCurrentPlayerNameFallback(user);
+        localStorage.setItem("parasite_player_name", name);
+
+        const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+
+        // ✅ On stocke aussi le mapping uid → pseudo dans playerNamesById
+        await db.collection("games").doc(code).set({
+          code: code,
+          createdBy: user.uid,
+          maxPlayers: maxPlayers,
+          status: "waiting",
+          playerIds: [user.uid],
+          playerNamesById: {
+            [user.uid]: name
+          },
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        lastCreatedCode = code;
+        createStatus.textContent = "Partie créée avec succès !";
+        createdGameCodeEl.textContent = code;
+        createdGameInfo.textContent = "Donne ce code à tes amis pour qu'ils rejoignent la partie :";
+        createdGameInfo.classList.remove("hidden");
+        createdGameActions.classList.remove("hidden");
+      } catch (err) {
+        console.error(err);
+        createStatus.textContent = "Erreur lors de la création de la partie.";
+        alert(err.message);
+      } finally {
+        btnCreateOnline.disabled = false;
+      }
+    });
+
+    // Copier le code
+    btnCopyRoom.addEventListener("click", async () => {
+      if (!lastCreatedCode) return;
+      try {
+        await navigator.clipboard.writeText(lastCreatedCode);
+        btnCopyRoom.textContent = "Copié !";
+        setTimeout(() => (btnCopyRoom.textContent = "Copier"), 1500);
+      } catch (e) {
+        alert("Impossible de copier automatiquement, copie-le à la main : " + lastCreatedCode);
+      }
+    });
+
+    // Aller au plateau
+    btnGoToGame.addEventListener("click", () => {
+      if (!lastCreatedCode) return;
+      window.location.href = `game.html?room=${lastCreatedCode}`;
+    });
+
+    // --- Rejoindre une partie par code ---
+    btnJoinGame.addEventListener("click", async () => {
+      const user = auth.currentUser;
+      if (!user) {
+        alert("Tu dois être connecté pour rejoindre une partie.");
+        return;
+      }
+
+      const rawCode = joinCodeInput.value.trim().toUpperCase();
+      if (!rawCode) {
+        joinStatus.textContent = "Merci d'entrer un code.";
+        return;
+      }
+
+      btnJoinGame.disabled = true;
+      joinStatus.textContent = "Recherche de la partie...";
+
+      try {
+        const ref = db.collection("games").doc(rawCode);
+        const docSnap = await ref.get();
+
+        if (!docSnap.exists) {
+          joinStatus.textContent = "Aucune partie trouvée avec ce code.";
+          btnJoinGame.disabled = false;
+          return;
+        }
+
+        const data = docSnap.data();
+
+        if (Array.isArray(data.playerIds) && data.maxPlayers && data.playerIds.length >= data.maxPlayers) {
+          joinStatus.textContent = "La partie est déjà pleine.";
+          btnJoinGame.disabled = false;
+          return;
+        }
+
+        const name = getCurrentPlayerNameFallback(user);
+        localStorage.setItem("parasite_player_name", name);
+
+        // 1) ajoute l'uid dans playerIds
+        await ref.update({
+          playerIds: firebase.firestore.FieldValue.arrayUnion(user.uid),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        // 2) fusionne / ajoute le pseudo dans playerNamesById
+        await ref.set({
+          playerNamesById: {
+            [user.uid]: name
+          }
+        }, { merge: true });
+
+        joinStatus.textContent = "Partie trouvée, redirection...";
+        window.location.href = `game.html?room=${rawCode}`;
+      } catch (err) {
+        console.error(err);
+        joinStatus.textContent = "Erreur lors de la connexion à la partie.";
+        alert(err.message);
+      } finally {
+        btnJoinGame.disabled = false;
+      }
+    });
+
+    updateAuthModeUI();
+  </script>
+</body>
+</html>
